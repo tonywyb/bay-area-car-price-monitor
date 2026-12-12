@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+research/carsdirect_dump.json
+.DS_Store

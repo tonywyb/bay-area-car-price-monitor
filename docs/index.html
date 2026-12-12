@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bay Area New-Car Price &amp; Incentive Monitor | 湾区新车价格趋势监控</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --card-subtle: #f1f5f9;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --chart-inv: #0284c7;
+      --chart-msrp: #93c5fd;
+      --chart-net: #059669;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-subtle: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #273449;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --chart-inv: #38bdf8;
+      --chart-msrp: #1d4ed8;
+      --chart-net: #10b981;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
+    header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); }
+    .pill.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .pill.success { background: var(--success-bg); color: var(--success); border-color: transparent; }
+    .pill.warning { background: var(--warning-bg); color: var(--warning); border-color: transparent; }
+    h1 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); transition: all 0.15s ease; }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .sim-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    .sim-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .sim-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    select { background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; font-family: inherit; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .veh-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .veh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .fit-box { text-align: right; flex-shrink: 0; }
+    .fit-score { font-size: 22px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .price-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: var(--card-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 12px; }
+    .metric-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 12px; }
+    .metric-cell { border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; }
+    .detail-list { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .detail-list strong { color: var(--fg); }
+    .caveat { color: var(--warning); font-weight: 500; }
+    .veh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 820px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    td.num, th.num { text-align: right; }
+    tr:hover td { background: var(--card-subtle); }
+    .sig { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .sig.buy { background: var(--success); color: #fff; }
+    .sig.promo { background: var(--primary); color: #fff; }
+    .sig.watch { background: var(--card-subtle); color: var(--muted); border: 1px solid var(--border); }
+    .dealer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .dealer-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--card-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .dealer-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .dealer-links a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); font-weight: 600; font-size: 12px; color: var(--fg); }
+    .dealer-links a:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+    .source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .source-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12px; display: flex; flex-direction: column; gap: 5px; }
+    .feed-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .trade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    .nav-tabs a { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .nav-tabs a:hover { background: var(--card-subtle); color: var(--fg); text-decoration: none; }
+    .banner { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--warning-bg); color: var(--warning); font-size: 12px; font-weight: 600; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--border); }
+    @media (max-width: 1024px) {
+      .kpi-grid, .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid, .dealer-grid, .source-grid, .trade-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .sim-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div>
+        <div class="badges">
+          <span class="pill primary" id="badge-updated">Loading...</span>
+          <span class="pill" data-i18n="badge_region">San Francisco Bay Area, CA</span>
+          <span class="pill success" data-i18n="badge_verified">Wireless CarPlay + Front/Rear Sensors Verified</span>
+          <span class="pill" id="badge-trigger">Daily Auto-Sync</span>
+        </div>
+        <h1 data-i18n="title">Bay Area New-Car Price &amp; Incentive Trend Monitor</h1>
+        <p class="subtitle" data-i18n="subtitle">Live CarsDirect MSRP/Invoice + 6 Bay Area OEM Incentive Feeds + NHTSA/IIHS Safety · Budget &le; $100,000 · Trade-In: 2020 Toyota Corolla LE</p>
+      </div>
+      <div class="header-actions">
+        <div class="btn-group" role="group" aria-label="Language toggle">
+          <button id="lang-en" class="btn active">English</button>
+          <button id="lang-zh" class="btn">中文</button>
+        </div>
+        <button id="btn-theme" class="btn" aria-label="Toggle dark mode">🌗 Theme</button>
+        <a class="btn" href="https://github.com/tonywyb/bay-area-car-price-monitor/actions/workflows/update-monitor.yml" target="_blank" rel="noopener" data-i18n="btn_actions">⚡ Run Update</a>
+      </div>
+    </header>
+
+    <!-- Quick Jump Nav -->
+    <nav class="nav-tabs" aria-label="Section navigation">
+      <a href="#sec-sim" data-i18n="nav_sim">OTD &amp; Trade-In Simulator</a>
+      <a href="#sec-cards" data-i18n="nav_models">8 Shortlisted Models</a>
+      <a href="#sec-table" data-i18n="nav_table">All 22 Trims</a>
+      <a href="#sec-trends" data-i18n="nav_trends">Price Trend History</a>
+      <a href="#sec-dealers" data-i18n="nav_dealers">Bay Area Dealers &amp; Contacts</a>
+      <a href="#sec-trade" data-i18n="nav_trade">2020 Corolla LE Trade-In</a>
+      <a href="#sec-listeners" data-i18n="nav_listeners">Data Listeners &amp; Status</a>
+    </nav>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpi_buy_label">Strong Buy Signals</div>
+        <div class="kpi-val" style="color:var(--success)" id="kpi-buy">—</div>
+        <div class="kpi-sub" data-i18n="kpi_buy_sub">Outback 0%, CX-50 0%, RX 350 2.99%, CR-V $750</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpi_apr_label">Best Live Bay Area APR</div>
+        <div class="kpi-val" style="color:var(--primary)">0.00% / 48m</div>
+        <div class="kpi-sub" data-i18n="kpi_apr_sub">2026 Subaru Outback (~$5.5k int. sav, exp Jan 4)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpi_cut_label">2027 MSRP Cut Detected</div>
+        <div class="kpi-val" style="color:var(--warning)">-$1,805</div>
+        <div class="kpi-sub" data-i18n="kpi_cut_sub">2027 Outback Touring MSRP dropped vs 2026</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label" data-i18n="kpi_trade_label">2020 Corolla LE Est. Trade-In</div>
+        <div class="kpi-val">$9.6k–$13.5k</div>
+        <div class="kpi-sub" data-i18n="kpi_trade_sub">CA tax credit = $0 · sell to highest offer</div>
+      </div>
+    </section>
+
+    <!-- OTD & Trade-In Simulator -->
+    <section id="sec-sim" class="card">
+      <div class="toolbar">
+        <div>
+          <h2 data-i18n="sim_title">Bay Area Out-The-Door (OTD) &amp; 2020 Corolla LE Net-Cash Simulator</h2>
+          <p class="subtitle" data-i18n="sim_sub">Adjust your negotiated discount off MSRP, Corolla proceeds, and county tax rate to recalculate every trim live.</p>
+        </div>
+        <div class="banner" data-i18n="ca_tax_rule">CA Rule (CDTFA Reg. 1654): $0 trade-in sales tax credit</div>
+      </div>
+
+      <div class="sim-grid">
+        <label class="sim-field">
+          <div class="sim-row">
+            <span style="color:var(--muted)" data-i18n="sim_disc">Negotiated Discount Off MSRP</span>
+            <strong class="mono" id="lbl-disc">3.0%</strong>
+          </div>
+          <input id="inp-disc" type="range" min="0" max="10" step="0.5" value="3" />
+          <div class="sim-row" style="color:var(--muted)"><span>0% (MSRP)</span><span data-i18n="sim_inv_hint">~Invoice (7–9%)</span></div>
+        </label>
+
+        <label class="sim-field">
+          <div class="sim-row">
+            <span style="color:var(--muted)" data-i18n="sim_trade">2020 Corolla LE Proceeds</span>
+            <strong class="mono" id="lbl-trade">$11,000</strong>
+          </div>
+          <input id="inp-trade" type="range" min="0" max="17000" step="500" value="11000" />
+          <div class="sim-row" style="color:var(--muted)"><span>$0</span><span>$11k (60k mi)</span><span>$16k</span></div>
+        </label>
+
+        <label class="sim-field">
+          <div class="sim-row">
+            <span style="color:var(--muted)" data-i18n="sim_tax">Bay Area Sales Tax</span>
+            <strong class="mono" id="lbl-tax">9.125%</strong>
+          </div>
+          <input id="inp-tax" type="range" min="8.5" max="10.75" step="0.125" value="9.125" />
+          <div class="sim-row" style="color:var(--muted)"><span>8.5%</span><span>9.125% SC</span><span>10.75% Ala.</span></div>
+        </label>
+
+        <div class="sim-field">
+          <div class="sim-row">
+            <span style="color:var(--muted)" data-i18n="sim_fin">Promo APR Interest Savings</span>
+            <strong class="mono" id="lbl-fin">vs 6.5%</strong>
+          </div>
+          <div class="btn-group" style="margin-top:2px">
+            <button id="btn-fin-yes" class="btn active" style="flex:1" data-i18n="sim_fin_yes">Include APR Value</button>
+            <button id="btn-fin-no" class="btn" style="flex:1" data-i18n="sim_fin_no">Cash Only</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card">
+      <div class="toolbar" style="margin-bottom:12px">
+        <h2 data-i18n="chart_title">Sweet-Spot Trim Price Comparison (Invoice vs MSRP vs Simulated Net Cash)</h2>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--chart-inv)"></i><span data-i18n="leg_inv">Dealer Invoice</span></span>
+          <span><i class="dot" style="background:var(--chart-msrp)"></i><span data-i18n="leg_msrp">MSRP Spread</span></span>
+          <span><i class="dot" style="background:var(--chart-net)"></i><span data-i18n="leg_net">Net Cash (OTD &minus; Corolla &minus; Promo)</span></span>
+        </div>
+      </div>
+      <div id="chart-container" style="overflow-x:auto"></div>
+    </section>
+
+    <!-- Filters & Cards -->
+    <section id="sec-cards" style="display:flex;flex-direction:column;gap:14px">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button data-filter="all" class="btn flt-btn active" data-i18n="flt_all">All (10 Entries)</button>
+          <button data-filter="tier1" class="btn flt-btn" data-i18n="flt_t1">Tier 1 Top Picks</button>
+          <button data-filter="buy" class="btn flt-btn" data-i18n="flt_buy">Strong Buy Signals</button>
+          <button data-filter="iihs" class="btn flt-btn" data-i18n="flt_iihs">IIHS 2026 TSP+ Only</button>
+          <button data-filter="hybrid" class="btn flt-btn" data-i18n="flt_hybrid">Hybrid Only</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
+          <span data-i18n="sort_label">Sort by</span>
+          <select id="sel-sort">
+            <option value="fit" data-i18n="sort_fit">Overall Fit Score</option>
+            <option value="net" data-i18n="sort_net">Lowest Net Cash</option>
+            <option value="msrp" data-i18n="sort_msrp">Lowest MSRP</option>
+            <option value="ride" data-i18n="sort_ride">Ride &amp; Quietness</option>
+            <option value="clearance" data-i18n="sort_clear">Ground Clearance</option>
+            <option value="mpg" data-i18n="sort_mpg">Highest MPG</option>
+          </select>
+        </label>
+      </div>
+      <div id="cards-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- Full 22-Trim Table -->
+    <section id="sec-table" class="card">
+      <div class="toolbar">
+        <h2 data-i18n="table_title">All Monitored Exact Trims — Live MSRP, Invoice Spread &amp; Bay Area Promos</h2>
+        <span style="font-size:12px;color:var(--muted)" id="table-meta">CarsDirect + Bay Area Dealer.com</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="col_trim">Exact Trim</th>
+              <th class="num">MSRP</th>
+              <th class="num" data-i18n="col_inv">Invoice</th>
+              <th class="num" data-i18n="col_spread">Spread</th>
+              <th data-i18n="col_promo">Bay Area Promo / APR</th>
+              <th class="num" data-i18n="col_otd">Sim. OTD</th>
+              <th class="num" data-i18n="col_net">Net After Corolla</th>
+              <th data-i18n="col_sig">Signal</th>
+            </tr>
+          </thead>
+          <tbody id="trim-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Historical Price Trend Section -->
+    <section id="sec-trends" class="card">
+      <div class="toolbar">
+        <div>
+          <h2 data-i18n="trend_title">Historical Price &amp; APR Trend Log</h2>
+          <p class="subtitle" data-i18n="trend_sub">Automatically reads append-only observations.csv updated daily by GitHub Actions.</p>
+        </div>
+        <span class="pill" id="trend-days-pill">—</span>
+      </div>
+      <div id="trend-body" style="margin-top:12px;font-size:12px;color:var(--muted)"></div>
+    </section>
+
+    <!-- Bay Area Dealership & Contact Directory -->
+    <section id="sec-dealers" class="card">
+      <div class="toolbar">
+        <div>
+          <h2 data-i18n="dealers_title">Bay Area Dealership Contacts (Ready to Call / Visit)</h2>
+          <p class="subtitle" data-i18n="dealers_sub">Verified South Bay, Peninsula &amp; East Bay dealerships for test drives, OTD quotes, and live incentive verification.</p>
+        </div>
+        <div class="btn-group" id="dealer-filter-group">
+          <button data-brand="ALL" class="btn dlr-btn active" data-i18n="dlr_all">All Brands</button>
+          <button data-brand="Lexus" class="btn dlr-btn">Lexus</button>
+          <button data-brand="Subaru" class="btn dlr-btn">Subaru</button>
+          <button data-brand="Honda" class="btn dlr-btn">Honda</button>
+          <button data-brand="Toyota" class="btn dlr-btn">Toyota</button>
+          <button data-brand="Mazda" class="btn dlr-btn">Mazda</button>
+          <button data-brand="Hyundai" class="btn dlr-btn">Hyundai</button>
+        </div>
+      </div>
+      <div id="dealer-grid" class="dealer-grid"></div>
+    </section>
+
+    <!-- Trade-In Section -->
+    <section id="sec-trade" class="card">
+      <div class="toolbar">
+        <div>
+          <h2 data-i18n="trade_title">2020 Toyota Corolla LE — Bay Area Trade-In Valuation &amp; Contacts</h2>
+          <p class="subtitle" data-i18n="trade_sub">Edmunds San Jose published baseline: $9,632 · Always separate trade-in from new-car OTD negotiation.</p>
+        </div>
+        <a class="btn" href="https://www.edmunds.com/used-2020-toyota-corolla-san-jose-ca/" target="_blank" rel="noopener" data-i18n="btn_edmunds">Edmunds San Jose Ref ↗</a>
+      </div>
+      <div id="trade-scenarios" class="trade-grid"></div>
+      <h3 style="margin-top:16px" data-i18n="trade_channels_title">Bay Area Instant Cash Offer Channels</h3>
+      <div id="trade-channels" class="dealer-grid"></div>
+    </section>
+
+    <!-- Automated Listener & Data Source Audit -->
+    <section id="sec-listeners" class="card">
+      <div class="toolbar">
+        <div>
+          <h2 data-i18n="listen_title">Automated Data Listeners &amp; Live Feed Health</h2>
+          <p class="subtitle" data-i18n="listen_sub">GitHub Actions runs daily at 08:00 AM PT (16:00 UTC) and auto-publishes fresh data to this page.</p>
+        </div>
+        <a class="btn" href="https://github.com/tonywyb/bay-area-car-price-monitor/blob/main/.github/workflows/update-monitor.yml" target="_blank" rel="noopener" data-i18n="btn_workflow">View Cron Workflow ↗</a>
+      </div>
+      <div id="feed-health-pills" class="feed-pills"></div>
+      <div id="source-audit-grid" class="source-grid"></div>
+    </section>
+
+    <footer>
+      <span data-i18n="footer_text">Data updated automatically via GitHub Actions · Zero fabricated prices · Compliance-first (no CAPTCHA/bot bypass)</span>
+      · <a href="https://github.com/tonywyb/bay-area-car-price-monitor" target="_blank" rel="noopener">GitHub Repo</a>
+      · <a href="./data/observations.csv" target="_blank" rel="noopener">observations.csv</a>
+      · <a href="./data/latest_snapshot.json" target="_blank" rel="noopener">latest_snapshot.json</a>
+    </footer>
+  </div>
+
+  <script>
+    // --- Full Bilingual (EN / 中文) Dictionary ---
+    const I18N = {
+      en: {
+        badge_region: "San Francisco Bay Area, CA",
+        badge_verified: "Wireless CarPlay + Front/Rear Sensors Verified",
+        title: "Bay Area New-Car Price & Incentive Trend Monitor",
+        subtitle: "Live CarsDirect MSRP/Invoice + 6 Bay Area OEM Incentive Feeds + NHTSA/IIHS Safety · Budget ≤ $100,000 · Trade-In: 2020 Toyota Corolla LE",
+        btn_actions: "⚡ Run Update",
+        nav_sim: "OTD & Trade-In Simulator",
+        nav_models: "8 Shortlisted Models",
+        nav_table: "All 22 Trims",
+        nav_trends: "Price Trend History",
+        nav_dealers: "Bay Area Dealers & Contacts",
+        nav_trade: "2020 Corolla LE Trade-In",
+        nav_listeners: "Data Listeners & Status",
+        kpi_buy_label: "Strong Buy Signals",
+        kpi_buy_sub: "Outback 0%, CX-50 0%, RX 350 2.99%, CR-V $750",
+        kpi_apr_label: "Best Live Bay Area APR",
+        kpi_apr_sub: "2026 Subaru Outback (~$5.5k int. sav, exp Jan 4)",
+        kpi_cut_label: "2027 MSRP Cut Detected",
+        kpi_cut_sub: "2027 Outback Touring MSRP dropped vs 2026",
+        kpi_trade_label: "2020 Corolla LE Est. Trade-In",
+        kpi_trade_sub: "CA tax credit = $0 · sell to highest offer",
+        sim_title: "Bay Area Out-The-Door (OTD) & 2020 Corolla LE Net-Cash Simulator",
+        sim_sub: "Adjust your negotiated discount off MSRP, Corolla proceeds, and county tax rate to recalculate every trim live.",
+        ca_tax_rule: "CA Rule (CDTFA Reg. 1654): $0 trade-in sales tax credit",
+        sim_disc: "Negotiated Discount Off MSRP",
+        sim_inv_hint: "~Invoice (7–9%)",
+        sim_trade: "2020 Corolla LE Proceeds",
+        sim_tax: "Bay Area Sales Tax",
+        sim_fin: "Promo APR Interest Savings",
+        sim_fin_yes: "Include APR Value",
+        sim_fin_no: "Cash Only",
+        chart_title: "Sweet-Spot Trim Price Comparison (Invoice vs MSRP vs Simulated Net Cash)",
+        leg_inv: "Dealer Invoice",
+        leg_msrp: "MSRP Spread",
+        leg_net: "Net Cash (OTD − Corolla − Promo)",
+        flt_all: "All (10 Entries)",
+        flt_t1: "Tier 1 Top Picks",
+        flt_buy: "Strong Buy Signals",
+        flt_iihs: "IIHS 2026 TSP+ Only",
+        flt_hybrid: "Hybrid Only",
+        sort_label: "Sort by",
+        sort_fit: "Overall Fit Score",
+        sort_net: "Lowest Net Cash",
+        sort_msrp: "Lowest MSRP",
+        sort_ride: "Ride & Quietness",
+        sort_clear: "Ground Clearance",
+        sort_mpg: "Highest MPG",
+        table_title: "All Monitored Exact Trims — Live MSRP, Invoice Spread & Bay Area Promos",
+        col_trim: "Exact Trim",
+        col_inv: "Invoice",
+        col_spread: "Spread",
+        col_promo: "Bay Area Promo / APR",
+        col_otd: "Sim. OTD",
+        col_net: "Net After Corolla",
+        col_sig: "Signal",
+        trend_title: "Historical Price & APR Trend Log",
+        trend_sub: "Automatically reads append-only observations.csv updated daily by GitHub Actions.",
+        dealers_title: "Bay Area Dealership Contacts (Ready to Call / Visit)",
+        dealers_sub: "Verified South Bay, Peninsula & East Bay dealerships for test drives, OTD quotes, and live incentive verification.",
+        dlr_all: "All Brands",
+        trade_title: "2020 Toyota Corolla LE — Bay Area Trade-In Valuation & Contacts",
+        trade_sub: "Edmunds San Jose published baseline: $9,632 · Always separate trade-in from new-car OTD negotiation.",
+        btn_edmunds: "Edmunds San Jose Ref ↗",
+        trade_channels_title: "Bay Area Instant Cash Offer Channels",
+        listen_title: "Automated Data Listeners & Live Feed Health",
+        listen_sub: "GitHub Actions runs daily at 08:00 AM PT (16:00 UTC) and auto-publishes fresh data to this page.",
+        btn_workflow: "View Cron Workflow ↗",
+        footer_text: "Data updated automatically via GitHub Actions · Zero fabricated prices · Compliance-first (no CAPTCHA/bot bypass)",
+        sweet_spot: "Sweet spot",
+        fit_score: "Fit Score",
+        msrp_inv: "MSRP / Invoice",
+        sim_otd: "Sim. Bay Area OTD",
+        net_corolla: "Net After Corolla",
+        off_tax: "off + tax",
+        incl_apr: "incl. APR value",
+        cash_basis: "cash basis",
+        mpg: "MPG",
+        clearance: "Clearance",
+        ride_quiet: "Ride/Quiet",
+        resale: "Resale",
+        carplay_sensors: "Wireless CarPlay & Sensors",
+        adas: "ADAS / Self-Driving",
+        safety: "Crash Safety",
+        why_stands_out: "Highlights",
+        caveat_lbl: "Caveat",
+        promo_lbl: "Bay Area Promo",
+        spread_lbl: "Dealer Spread",
+        view_dealers: "Bay Area Dealers ↓",
+        carsdirect_link: "CarsDirect ↗",
+        call_sales: "📞 Call Sales",
+        directions: "📍 Map",
+        website: "🌐 Site",
+        specials: "🏷️ Specials",
+        get_offer: "💵 Get Offer ↗",
+        est_trade: "Dealer / Instant Trade-In",
+        est_private: "Private Party",
+        mode_auto: "✅ Automated Daily (GitHub Actions)",
+        mode_manual: "⚠️ Anti-Bot Blocked (1-Click Manual Links)",
+        sig_buy: "STRONG BUY SIGNAL",
+        sig_promo: "ACTIVE PROMO",
+        sig_watch: "BASELINE / WATCH",
+        no_promo: "No factory promo verified yet",
+        updated_prefix: "Updated",
+        trims_word: "Trims",
+        trend_baseline_msg: "Baseline established on {d}. As the daily GitHub Actions listener runs each morning (08:00 AM PT), multi-day MSRP, dealer invoice, cash rebate, and APR trend lines will appear here automatically.",
+        trend_multi_msg: "Tracking {n} distinct dates ({first} → {last}). Latest delta vs first observation shown below:"
+      },
+      zh: {
+        badge_region: "加州旧金山湾区 (Bay Area)",
+        badge_verified: "全部验证支持：无线 CarPlay + 前后泊车雷达",
+        title: "湾区新车价格与优惠趋势监控面板",
+        subtitle: "实时抓取 CarsDirect 指导价/进价 + 湾区6大品牌官方促销 + NHTSA/IIHS 安全评级 · 预算 ≤ $100,000 · 置换：2020 Toyota Corolla LE",
+        btn_actions: "⚡ 手动立即更新",
+        nav_sim: "落地价与置换计算器",
+        nav_models: "8款精选候选车",
+        nav_table: "22款配置明细表",
+        nav_trends: "历史价格趋势",
+        nav_dealers: "湾区经销商联系方式",
+        nav_trade: "2020卡罗拉置换估价",
+        nav_listeners: "自动抓取源与状态",
+        kpi_buy_label: "强烈买入信号",
+        kpi_buy_sub: "Outback 0息、CX-50 0息、RX350 2.99%、CR-V $750补贴",
+        kpi_apr_label: "当前湾区最优车贷利率",
+        kpi_apr_sub: "2026 Subaru Outback 48期0息（省约$5.5k利息，1月4日止）",
+        kpi_cut_label: "2027款官方降价发现",
+        kpi_cut_sub: "2027 Outback Touring 指导价较2026直降 $1,805",
+        kpi_trade_label: "2020卡罗拉 LE 置换参考",
+        kpi_trade_sub: "加州置换不抵扣消费税（$0抵税）· 价高者得",
+        sim_title: "湾区落地价 (OTD) 与 2020 卡罗拉 LE 净支出实时计算器",
+        sim_sub: "拖动滑块调整砍价幅度、卡罗拉卖车/置换价格与所在郡税率，所有车型净成本实时联动更新。",
+        ca_tax_rule: "加州税法提醒 (CDTFA Reg. 1654)：旧车置换不减免新车消费税",
+        sim_disc: "预计谈下指导价折扣",
+        sim_inv_hint: "约进价 (7–9%)",
+        sim_trade: "2020 卡罗拉 LE 卖出/置换款",
+        sim_tax: "湾区消费税率",
+        sim_fin: "计入低息 APR 节省利息",
+        sim_fin_yes: "计入低息省息",
+        sim_fin_no: "仅看全款现金",
+        chart_title: "推荐配置价格对比（经销商进价 Invoice vs 指导价 MSRP vs 模拟净支出）",
+        leg_inv: "经销商进价 (Invoice)",
+        leg_msrp: "指导价溢价空间",
+        leg_net: "预计净支出（落地价 − 卡罗拉 − 优惠）",
+        flt_all: "全部 (10项监控)",
+        flt_t1: "第一梯队首选",
+        flt_buy: "强烈买入信号",
+        flt_iihs: "仅看 IIHS 2026 TSP+",
+        flt_hybrid: "仅看混动 Hybrid",
+        sort_label: "排序方式",
+        sort_fit: "综合匹配度评分",
+        sort_net: "预计净支出最低",
+        sort_msrp: "指导价最低",
+        sort_ride: "避震与隔音最优",
+        sort_clear: "底盘离地间隙最高",
+        sort_mpg: "油耗最省 (MPG)",
+        table_title: "全部监控精确配置 — 实时指导价、进价空间与湾区促销",
+        col_trim: "具体配置",
+        col_inv: "进价 Invoice",
+        col_spread: "毛利空间",
+        col_promo: "湾区促销 / 利率",
+        col_otd: "模拟落地价",
+        col_net: "抵扣卡罗拉净付",
+        col_sig: "买入信号",
+        trend_title: "历史价格与利率走势记录",
+        trend_sub: "自动读取由 GitHub Actions 每日追加更新的 observations.csv 历史数据。",
+        dealers_title: "湾区经销商联系方式（可直接致电或预约试驾）",
+        dealers_sub: "已核验的南湾、半岛及东湾正规授权经销商地址、销售热线与官方实时促销页。",
+        dlr_all: "全部品牌",
+        trade_title: "2020 Toyota Corolla LE — 湾区置换估价与卖车渠道",
+        trade_sub: "Edmunds 圣何塞官方参考置换基线：$9,632 · 切记先单独谈妥新车落地价，再比对旧车报价。",
+        btn_edmunds: "Edmunds 圣何塞参考 ↗",
+        trade_channels_title: "湾区实时现金收车渠道（免费拿书面报价）",
+        listen_title: "自动化数据监听源与实时健康状态",
+        listen_sub: "GitHub Actions 每天太平洋时间 08:00 AM 自动运行抓取并推送更新至本网页。",
+        btn_workflow: "查看定时任务配置 ↗",
+        footer_text: "通过 GitHub Actions 自动每日更新 · 零编造数据 · 严格合规（不绕过反爬/验证码）",
+        sweet_spot: "推荐配置",
+        fit_score: "综合匹配",
+        msrp_inv: "指导价 / 进价",
+        sim_otd: "模拟湾区落地价",
+        net_corolla: "扣卡罗拉净付",
+        off_tax: "折扣 + 税费",
+        incl_apr: "含低息省息",
+        cash_basis: "全款现金口径",
+        mpg: "综合油耗",
+        clearance: "离地间隙",
+        ride_quiet: "避震/隔音",
+        resale: "保值率",
+        carplay_sensors: "无线 CarPlay 与泊车雷达",
+        adas: "智能辅助驾驶",
+        safety: "碰撞安全评级",
+        why_stands_out: "核心亮点",
+        caveat_lbl: "注意事项",
+        promo_lbl: "湾区当前促销",
+        spread_lbl: "经销商空间",
+        view_dealers: "查看湾区经销商 ↓",
+        carsdirect_link: "CarsDirect ↗",
+        call_sales: "📞 致电销售",
+        directions: "📍 地图导航",
+        website: "🌐 官网",
+        specials: "🏷️ 实时优惠",
+        get_offer: "💵 获取实时报价 ↗",
+        est_trade: "4S店 / 现金收车估价",
+        est_private: "个人私卖估价",
+        mode_auto: "✅ 每日自动抓取 (GitHub Actions)",
+        mode_manual: "⚠️ 反爬限制（提供一键人工直达入口）",
+        sig_buy: "强烈买入信号",
+        sig_promo: "有效促销中",
+        sig_watch: "基线观望中",
+        no_promo: "暂未检测到厂商官方促销",
+        updated_prefix: "更新于",
+        trims_word: "款配置",
+        trend_baseline_msg: "已于 {d} 建立监控基线。随着 GitHub Actions 每天早上 08:00 (PT) 自动抓取，多日 MSRP、进价空间、现金返利与低息 APR 走势将自动在此汇总展示。",
+        trend_multi_msg: "已连续追踪 {n} 个日期（{first} → {last}），以下展示最新一期与首日基线的变化："
+      }
+    };
+
+    // --- Chinese localization map for per-model notes & specs ---
+    const ZH_MODEL_NOTES = {
+      "lexus-rx-350h-2027": {
+        name: "2027 雷克萨斯 RX 350h 四驱混动",
+        carplay: "全系标配无线 CarPlay",
+        parking: "标配前后雷达 + 自动刹停 (Intuitive Parking Assist)",
+        adas: "标配 LSS+ 3.0；Premium+/Luxury 可选堵车脱手辅助 (Traffic Jam Assist) 与自动泊车",
+        iihs: "未获 2026 IIHS TSP（新版后排正面中度偏置测试评分为 Poor）",
+        note: "避震舒适度与车厢隔音同级天花板；雷克萨斯可靠性第一，与丰田共享底盘件，保养维修远低于德系豪车。",
+        caveat: "未入选 2026 IIHS 榜单（后排新测试项）；建议加注91号汽油；2027款暂无低息促销。"
+      },
+      "lexus-rx-2026-clearance": {
+        name: "2026 雷克萨斯 RX 350 / 350h（年底清库）",
+        carplay: "全系标配无线 CarPlay",
+        parking: "标配前后雷达 + 自动刹停",
+        adas: "标配 LSS+ 3.0；可选堵车脱手辅助与自动泊车",
+        iihs: "未获 2026 IIHS TSP（新版后排中度偏置测试项）",
+        note: "Putnam Lexus 现推 2026 RX 350 纯油版 48期 2.99% 低息，RX 350h 混动版 60期 4.99%；年底现车砍价空间更大。",
+        caveat: "湾区 2026 款现车库存将在1月快速减少。"
+      },
+      "subaru-outback-2027": {
+        name: "2027 斯巴鲁 Outback 傲虎四驱（官方降价！）",
+        carplay: "全系标配无线 CarPlay（12.1寸大屏）",
+        parking: "Touring / Touring XT 标配前后泊车雷达 + 360°全景影像 + 倒车自动刹停",
+        adas: "Touring / Touring XT 配备高速脱手巡航辅助 (Highway Hands-Free Assist) 与自动变道",
+        iihs: "2026 IIHS Top Safety Pick+ 最高安全奖",
+        note: "8.7英寸超高离地间隙 + 柔韧长行程避震滤震极佳；全新一代高速隔音大幅提升；2027款指导价反降 $1,305–$1,805！",
+        caveat: "仅提供纯燃油版（综合25–28 MPG），暂无混动版本。"
+      },
+      "subaru-outback-2026-clearance": {
+        name: "2026 斯巴鲁 Outback 傲虎四驱（0息清库）",
+        carplay: "全系标配无线 CarPlay（12.1寸大屏）",
+        parking: "Touring / Touring XT 标配前后雷达 + 360°全景影像",
+        adas: "Touring / Touring XT 配备高速脱手辅助 (Highway Hands-Free Assist)",
+        iihs: "2026 IIHS Top Safety Pick+ 最高安全奖",
+        note: "湾区 Putnam/Diablo Subaru 现推 48期 0.00% 零息（截止 2027-01-04），相比 6.5% 常规利率省约 $5,471 利息！",
+        caveat: "由于2027款官降$1.3k-$1.8k，买2026款请直接要求接近进价 Invoice（XT约$44.6k）再叠加0息。"
+      },
+      "lexus-nx-350h-2026": {
+        name: "2026 雷克萨斯 NX 350h 四驱混动",
+        carplay: "全系标配无线 CarPlay",
+        parking: "Premium 及以上标配前后雷达 + 自动刹停",
+        adas: "2026标配 LSS+ 3.0（即将上市的2027款升级 LSS+ 4.0）",
+        iihs: "2026 IIHS Top Safety Pick+ 最高安全奖",
+        note: "兼具 IIHS 最高安全奖 + 39 MPG 超低油耗 + 雷克萨斯可靠性与高保值，车身紧凑更适合湾区狭小车位。",
+        caveat: "离地间隙 7.1英寸（180mm），略低于 RX(8.2\") 和 Outback(8.7\")；可顺带观望 2027 款美版定价。"
+      },
+      "honda-crv-hybrid-2027": {
+        name: "2027 本田 CR-V 四驱混动",
+        carplay: "全系标配无线 CarPlay（9寸屏）",
+        parking: "Sport-L 与 Sport Touring 标配前4后4泊车雷达 + 低速自动刹停",
+        adas: "标配 Honda Sensing + 拥堵辅助 (Traffic Jam Assist)",
+        iihs: "未获 2026 IIHS TSP（新版后排中度偏置测试项）",
+        note: "非豪华紧凑SUV中避震与静谧性口碑极佳（Car & Driver 十佳）；湾区本田提供 3.99%/36期 + $750竞品补贴（丰田卡罗拉车主适用）！",
+        caveat: "未入选 2026 IIHS 榜单；若店里还有 2026 款库存，指导价可省约 $1,950。"
+      },
+      "toyota-rav4-hybrid-2026": {
+        name: "2026 丰田 RAV4 四驱混动（全新第六代）",
+        carplay: "全系标配无线 CarPlay",
+        parking: "Limited 标配前后泊车雷达与自动刹停 (PA w/AB)",
+        adas: "全新一代 Toyota Safety Sense 4.0 (TSS 4.0)",
+        iihs: "全新换代车型，2026 IIHS 与美国 NHTSA 评级待公布（欧规5星）",
+        note: "iSeeCars 统计2026年全美5年贬值率最低 SUV（仅贬25.2%），保险与配件最便宜，40+ MPG，丰田店内无缝置换卡罗拉。",
+        caveat: "隔音和滤震质感较雷克萨斯 RX/NX 和傲虎低半档；湾区热门车源折扣少，注意防加价。"
+      },
+      "toyota-grand-highlander-hybrid-2027": {
+        name: "2027 丰田 Grand Highlander 大汉兰达四驱混动",
+        carplay: "全系标配无线 CarPlay（12.3寸屏）",
+        parking: "Limited 及以上标配前后雷达+自动刹停（Platinum 加 360°影像）",
+        adas: "标配 TSS 3.0；Platinum 配备拥堵脱手辅助 (Traffic Jam Assist)",
+        iihs: "未获 2026 IIHS TSP（主驾小偏置与大灯为 Acceptable）",
+        note: "大空间三排家用巡航利器，8.0英寸离地间隙，加87号普通油综合34 MPG，维修便宜且极保值。",
+        caveat: "车身较大在湾区窄车位略显局促；未获 2026 IIHS 奖项。"
+      },
+      "mazda-cx50-hybrid-2026": {
+        name: "2026 马自达 CX-50 四驱混动",
+        carplay: "全系标配无线 CarPlay（10.25寸屏）",
+        parking: "2026 Preferred / Premium / Premium Plus 均标配前后泊车雷达",
+        adas: "标配 i-Activsense（全速自适应巡航+车道保持，无高速脱手）",
+        iihs: "2026 IIHS Top Safety Pick+ 最高安全奖",
+        note: "直接搭载丰田 RAV4 混动总成（38 MPG）+ 马自达精致内饰 + IIHS 最高安全奖；Fremont Mazda 现推 36期0息 或 $1,500现金！",
+        caveat: "悬架调校偏运动偏硬（避震舒适度不如 RX 和傲虎），务必在湾区坑洼路面亲自试驾。"
+      },
+      "hyundai-palisade-hybrid-2027": {
+        name: "2027 现代 Palisade 帕里斯帝四驱混动",
+        carplay: "全系标配无线 CarPlay（双12.3寸联屏）",
+        parking: "标配前/后/侧泊车距离预警；Calligraphy 顶配带遥控泊车",
+        adas: "高速驾驶辅助 HDA 2（支持打灯变道，主流品牌第一梯队）",
+        iihs: "2026 IIHS Top Safety Pick+（2025年11月后生产）",
+        note: "Car & Driver 满分10/10 与 2026 北美年度SUV，越级静音与柔软避震，加州3.90%/60期，10年/10万英里动力总成质保。",
+        caveat: "混动版离地间隙 7.4英寸（低于 RX/傲虎/CR-V）；5年贬值率和保险/配件等待时间逊于日系。"
+      }
+    };
+
+    const state = {
+      lang: localStorage.getItem("car_mon_lang") || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"),
+      theme: localStorage.getItem("car_mon_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      disc: 3.0,
+      trade: 11000,
+      tax: 9.125,
+      includeApr: true,
+      filter: "all",
+      sort: "fit",
+      dealerBrand: "ALL",
+      snapshot: null,
+      historyRows: []
+    };
+
+    const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      localStorage.setItem("car_mon_theme", state.theme);
+      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      localStorage.setItem("car_mon_lang", state.lang);
+      document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+      document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+    }
+
+    function calcTrim(tr) {
+      const negPrice = tr.msrp_usd * (1 - state.disc / 100);
+      const cash = tr.cash_incentive_usd || 0;
+      const conquest = tr.conquest_cash_usd || 0;
+      const aprSav = tr.apr_equiv_savings_usd || 0;
+      const cashUsed = state.includeApr && aprSav > cash ? 0 : cash;
+      const aprBenefit = state.includeApr && aprSav >= cash ? aprSav : 0;
+      const salePrice = Math.max(0, negPrice - cashUsed - conquest);
+      const otd = salePrice * (1 + state.tax / 100) + 750;
+      const net = Math.max(0, otd - state.trade - aprBenefit);
+      return { salePrice, otd, net, aprBenefit, cashUsed };
+    }
+
+    function sweetSpot(m) {
+      return m.trims.find(x => x.trim_role === "sweet_spot") || m.trims[0];
+    }
+
+    function isIihsTsp(m) {
+      return (m.specs.iihs_2026 || "").toLowerCase().includes("top safety pick+");
+    }
+
+    function filteredModels() {
+      if (!state.snapshot) return [];
+      let arr = state.snapshot.models.filter(m => {
+        if (!m.trims || !m.trims.length) return false;
+        if (state.filter === "tier1") return m.tier === 1;
+        if (state.filter === "buy") return m.trims.some(x => x.signal === "STRONG BUY SIGNAL");
+        if (state.filter === "iihs") return isIihsTsp(m);
+        if (state.filter === "hybrid") return (m.powertrain || "").toLowerCase().includes("hybrid");
+        return true;
+      });
+      arr.sort((a, b) => {
+        if (state.sort === "fit") return b.specs.overall_fit - a.specs.overall_fit;
+        if (state.sort === "net") return calcTrim(sweetSpot(a)).net - calcTrim(sweetSpot(b)).net;
+        if (state.sort === "msrp") return sweetSpot(a).msrp_usd - sweetSpot(b).msrp_usd;
+        if (state.sort === "ride") return b.specs.ride_quiet_score - a.specs.ride_quiet_score;
+        if (state.sort === "clearance") return b.specs.ground_clearance_in - a.specs.ground_clearance_in;
+        if (state.sort === "mpg") return b.specs.combined_mpg - a.specs.combined_mpg;
+        return 0;
+      });
+      return arr;
+    }
+
+    function sigClass(sig) {
+      if (sig === "STRONG BUY SIGNAL") return "sig buy";
+      if (sig === "ACTIVE PROMO") return "sig promo";
+      return "sig watch";
+    }
+
+    function sigText(sig) {
+      if (sig === "STRONG BUY SIGNAL") return t("sig_buy");
+      if (sig === "ACTIVE PROMO") return t("sig_promo");
+      return t("sig_watch");
+    }
+
+    function promoSummary(tr) {
+      const parts = [];
+      if (tr.best_apr_pct !== "" && tr.best_apr_pct !== null && tr.best_apr_pct !== undefined) {
+        parts.push(`${Number(tr.best_apr_pct).toFixed(2)}% APR/${tr.best_apr_term_mo}m (~${fmt(tr.apr_equiv_savings_usd)})`);
+      }
+      if (tr.cash_incentive_usd > 0) {
+        parts.push((parts.length ? (state.lang === "zh" ? " 或 " : " OR ") : "") + `${fmt(tr.cash_incentive_usd)} ${state.lang === "zh" ? "现金" : "Cash"}`);
+      }
+      if (tr.conquest_cash_usd > 0) {
+        parts.push(`+ ${fmt(tr.conquest_cash_usd)} ${state.lang === "zh" ? "竞品置换补贴" : "Conquest"}`);
+      }
+      return parts.length ? parts.join(" ") : t("no_promo");
+    }
+
+    function renderChart(models) {
+      const box = document.getElementById("chart-container");
+      if (!models.length) { box.innerHTML = ""; return; }
+      const maxVal = Math.max(...models.map(m => sweetSpot(m).msrp_usd), 68000);
+      const rowH = 46, padL = 220, padR = 115, w = 880, h = models.length * rowH + 18;
+      const barW = w - padL - padR;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:640px;height:auto;display:block">`;
+      models.forEach((m, i) => {
+        const tr = sweetSpot(m);
+        const c = calcTrim(tr);
+        const y = i * rowH + 8;
+        const zh = ZH_MODEL_NOTES[m.id];
+        const title = state.lang === "zh" && zh ? zh.name.replace(/（.*?）/, "") : `${m.model_year} ${m.make} ${m.model.split(" (")[0]}`;
+        const wInv = ((tr.invoice_usd || tr.msrp_usd * 0.9) / maxVal) * barW;
+        const wMsrp = (tr.msrp_usd / maxVal) * barW;
+        const wNet = (Math.min(c.net, maxVal) / maxVal) * barW;
+
+        svg += `<text x="${padL - 10}" y="${y + 13}" text-anchor="end" fill="var(--fg)" font-size="12" font-weight="700">${title}</text>`;
+        svg += `<text x="${padL - 10}" y="${y + 28}" text-anchor="end" fill="var(--muted)" font-size="11">${tr.trim_label.replace(/^202[67]\s+/, "")}</text>`;
+
+        svg += `<rect x="${padL}" y="${y + 2}" width="${wMsrp}" height="12" rx="3" fill="var(--chart-msrp)"></rect>`;
+        svg += `<rect x="${padL}" y="${y + 2}" width="${wInv}" height="12" rx="3" fill="var(--chart-inv)"></rect>`;
+        svg += `<text x="${padL + wMsrp + 6}" y="${y + 12}" fill="var(--muted)" font-size="11" font-family="monospace">${fmt(tr.msrp_usd)}</text>`;
+
+        svg += `<rect x="${padL}" y="${y + 17}" width="${wNet}" height="12" rx="3" fill="var(--chart-net)"></rect>`;
+        svg += `<text x="${padL + wNet + 6}" y="${y + 27}" fill="var(--fg)" font-size="12" font-weight="700" font-family="monospace">${fmt(c.net)} ${state.lang === "zh" ? "净付" : "net"}</text>`;
+      });
+      svg += `</svg>`;
+      box.innerHTML = svg;
+    }
+
+    function renderCards(models) {
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = models.map(m => {
+        const tr = sweetSpot(m);
+        const c = calcTrim(tr);
+        const sp = m.specs;
+        const zh = ZH_MODEL_NOTES[m.id] || {};
+        const isZh = state.lang === "zh";
+        const bestSig = m.trims.some(x => x.signal === "STRONG BUY SIGNAL")
+          ? "STRONG BUY SIGNAL"
+          : (m.trims.some(x => x.signal === "ACTIVE PROMO") ? "ACTIVE PROMO" : "BASELINE / WATCH");
+
+        const displayName = isZh && zh.name ? zh.name : `${m.model_year} ${m.make} ${m.model}`;
+        const carplayParking = isZh && zh.carplay ? `${zh.carplay} · ${zh.parking}` : `${sp.wireless_carplay} · ${sp.front_rear_parking}`;
+        const adasTxt = isZh && zh.adas ? zh.adas : sp.adas_hands_free;
+        const iihsTxt = isZh && zh.iihs ? zh.iihs : sp.iihs_2026;
+        const noteTxt = isZh && zh.note ? zh.note : sp.ride_quiet_note;
+        const cavTxt = isZh && zh.caveat ? zh.caveat : sp.caveat;
+
+        return `
+          <article class="card veh-card">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="veh-head">
+                <div>
+                  <div class="badges" style="margin-bottom:6px">
+                    <span class="pill">T${m.tier} · #${m.rank}</span>
+                    <span class="${sigClass(bestSig)}">${sigText(bestSig)}</span>
+                    ${isIihsTsp(m) ? `<span class="pill success">IIHS TSP+</span>` : ""}
+                  </div>
+                  <h3>${displayName}</h3>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px">${t("sweet_spot")}: <strong style="color:var(--fg)">${tr.trim_label}</strong></div>
+                </div>
+                <div class="fit-box">
+                  <div style="font-size:11px;color:var(--muted)">${t("fit_score")}</div>
+                  <div class="fit-score">${sp.overall_fit.toFixed(1)}<span style="font-size:12px;font-weight:400;color:var(--muted)">/10</span></div>
+                </div>
+              </div>
+
+              <div class="price-strip">
+                <div>
+                  <div style="color:var(--muted)">${t("msrp_inv")}</div>
+                  <div class="mono" style="font-weight:700">${fmt(tr.msrp_usd)}</div>
+                  <div class="mono" style="color:var(--muted)">Inv ${fmt(tr.invoice_usd)}</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted)">${t("sim_otd")}</div>
+                  <div class="mono" style="font-weight:700">${fmt(c.otd)}</div>
+                  <div style="color:var(--muted)">${state.disc.toFixed(1)}% ${t("off_tax")}</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted)">${t("net_corolla")}</div>
+                  <div class="mono" style="font-weight:800;color:var(--success)">${fmt(c.net)}</div>
+                  <div style="color:var(--muted)">${c.aprBenefit > 0 ? `${t("incl_apr")} (${fmt(c.aprBenefit)})` : t("cash_basis")}</div>
+                </div>
+              </div>
+
+              <div class="metric-strip">
+                <div class="metric-cell"><div style="color:var(--muted)">${t("mpg")}</div><strong>${sp.combined_mpg}</strong></div>
+                <div class="metric-cell"><div style="color:var(--muted)">${t("clearance")}</div><strong>${sp.ground_clearance_in}"</strong></div>
+                <div class="metric-cell"><div style="color:var(--muted)">${t("ride_quiet")}</div><strong>${sp.ride_quiet_score}/10</strong></div>
+                <div class="metric-cell"><div style="color:var(--muted)">${t("resale")}</div><strong>${sp.resale_score}/10</strong></div>
+              </div>
+
+              <div class="detail-list">
+                <div><strong>${t("carplay_sensors")}:</strong> ${carplayParking}</div>
+                <div><strong>${t("adas")}:</strong> ${adasTxt}</div>
+                <div><strong>${t("safety")}:</strong> ${iihsTxt} · NHTSA ${sp.nhtsa_overall}</div>
+                <div><strong>${t("why_stands_out")}:</strong> ${noteTxt}</div>
+                <div class="caveat"><strong>${t("caveat_lbl")}:</strong> ${cavTxt}</div>
+              </div>
+            </div>
+
+            <div class="veh-foot">
+              <div><strong>${t("promo_lbl")}:</strong> ${promoSummary(tr)}</div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <a href="#sec-dealers" onclick="jumpDealer('${m.make}')">${t("view_dealers")}</a>
+                <a href="${m.carsdirect_url}" target="_blank" rel="noopener">${t("carsdirect_link")}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTable(models) {
+      const tbody = document.getElementById("trim-tbody");
+      const rows = [];
+      models.forEach(m => {
+        m.trims.forEach(tr => {
+          const c = calcTrim(tr);
+          rows.push(`
+            <tr>
+              <td><strong>${tr.trim_label}</strong></td>
+              <td class="num mono">${fmt(tr.msrp_usd)}</td>
+              <td class="num mono" style="color:var(--muted)">${tr.invoice_usd ? fmt(tr.invoice_usd) : "N/A"}</td>
+              <td class="num mono">${tr.dealer_spread_usd ? fmt(tr.dealer_spread_usd) : "N/A"}</td>
+              <td style="color:var(--muted)">${promoSummary(tr)}</td>
+              <td class="num mono">${fmt(c.otd)}</td>
+              <td class="num mono" style="font-weight:700;color:var(--success)">${fmt(c.net)}</td>
+              <td><span class="${sigClass(tr.signal)}">${sigText(tr.signal)}</span></td>
+            </tr>
+          `);
+        });
+      });
+      tbody.innerHTML = rows.join("");
+    }
+
+    function renderDealers() {
+      if (!state.snapshot) return;
+      const dealersMap = state.snapshot.bay_area_dealers || {};
+      const grid = document.getElementById("dealer-grid");
+      const list = [];
+      Object.entries(dealersMap).forEach(([brand, items]) => {
+        if (state.dealerBrand !== "ALL" && brand !== state.dealerBrand) return;
+        items.forEach(d => list.push({ brand, ...d }));
+      });
+      grid.innerHTML = list.map(d => {
+        const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${d.name} ${d.address}`);
+        const phoneClean = (d.sales_phone || d.main_phone || "").replace(/[^0-9+]/g, "");
+        return `
+          <div class="dealer-card">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <span class="pill primary" style="padding:2px 8px">${d.brand}</span>
+                <span style="color:var(--muted)">${d.area}</span>
+              </div>
+              <h3 style="margin-top:4px">${d.name}</h3>
+              <div style="color:var(--muted)">${d.address}</div>
+              ${d.sales_phone ? `<div class="mono" style="font-weight:700">${t("call_sales")}: ${d.sales_phone}</div>` : ""}
+              <div style="color:var(--muted);margin-top:2px">${state.lang === "zh" ? (d.note_zh || d.note_en) : d.note_en}</div>
+            </div>
+            <div class="dealer-links">
+              ${phoneClean ? `<a href="tel:${phoneClean}">${t("call_sales")}</a>` : ""}
+              <a href="${mapsUrl}" target="_blank" rel="noopener">${t("directions")}</a>
+              <a href="${d.website}" target="_blank" rel="noopener">${t("website")}</a>
+              ${d.specials_url ? `<a href="${d.specials_url}" target="_blank" rel="noopener">${t("specials")}</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTradeIn() {
+      if (!state.snapshot) return;
+      const ti = state.snapshot.buyer_profile.trade_in;
+      document.getElementById("trade-scenarios").innerHTML = ti.scenarios.map(sc => `
+        <div class="dealer-card">
+          <h3>${sc.mileage.toLocaleString("en-US")} ${state.lang === "zh" ? "英里 · 良好车况/无事故" : "miles · Good / Clean Title"}</h3>
+          <div>${t("est_trade")}: <strong class="mono">${fmt(sc.est_trade_in_low)} – ${fmt(sc.est_trade_in_high)}</strong></div>
+          <div>${t("est_private")}: <strong class="mono" style="color:var(--success)">${fmt(sc.est_private_party_low)} – ${fmt(sc.est_private_party_high)}</strong></div>
+        </div>
+      `).join("");
+
+      document.getElementById("trade-channels").innerHTML = ti.bay_area_instant_offer_channels.map(ch => {
+        const mapsUrl = ch.address && !ch.address.startsWith("Online")
+          ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${ch.name} ${ch.address}`)
+          : "";
+        return `
+          <div class="dealer-card">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <h3>${ch.name}</h3>
+              ${ch.address ? `<div style="color:var(--muted)">${ch.address}</div>` : ""}
+              ${ch.phone ? `<div class="mono" style="font-weight:700">📞 ${ch.phone}</div>` : ""}
+              <div style="color:var(--muted)">${state.lang === "zh" ? (ch.note_zh || ch.note_en || "") : (ch.note_en || "")}</div>
+            </div>
+            <div class="dealer-links">
+              <a href="${ch.url}" target="_blank" rel="noopener">${t("get_offer")}</a>
+              ${mapsUrl ? `<a href="${mapsUrl}" target="_blank" rel="noopener">${t("directions")}</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderListeners() {
+      if (!state.snapshot) return;
+      const pills = document.getElementById("feed-health-pills");
+      pills.innerHTML = Object.entries(state.snapshot.feed_statuses || {}).map(([k, v]) => {
+        const ok = String(v).startsWith("ok");
+        return `<span class="pill ${ok ? "success" : "warning"}">${ok ? "●" : "▲"} ${k}: ${v}</span>`;
+      }).join("");
+
+      const grid = document.getElementById("source-audit-grid");
+      grid.innerHTML = (state.snapshot.data_sources_audit || []).map(src => `
+        <div class="source-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong>${state.lang === "zh" ? src.name_zh : src.name_en}</strong>
+            <span class="pill ${src.mode === "automated_daily" ? "success" : "warning"}">${src.mode === "automated_daily" ? t("mode_auto") : t("mode_manual")}</span>
+          </div>
+          <div style="color:var(--muted)">${state.lang === "zh" ? src.what_zh : src.what_en}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTrends() {
+      const box = document.getElementById("trend-body");
+      const pill = document.getElementById("trend-days-pill");
+      const dates = [...new Set(state.historyRows.map(r => r.date))].sort();
+      pill.textContent = state.lang === "zh" ? `已记录 ${dates.length} 天` : `${dates.length} Day(s) Logged`;
+      if (dates.length <= 1) {
+        const d = dates[0] || (state.snapshot ? state.snapshot.date : "2026-12-11");
+        box.innerHTML = `<p style="margin:0">${t("trend_baseline_msg").replace("{d}", d)}</p>`;
+        return;
+      }
+      const first = dates[0], last = dates[dates.length - 1];
+      const byKey = {};
+      state.historyRows.forEach(r => {
+        const k = r.trim_label;
+        if (!byKey[k]) byKey[k] = [];
+        byKey[k].push(r);
+      });
+      const rowsHtml = Object.entries(byKey).map(([lbl, arr]) => {
+        const a = arr[0], b = arr[arr.length - 1];
+        const dMsrp = Number(b.msrp_usd) - Number(a.msrp_usd);
+        const dCdc = Number(b.cdc_price_usd) - Number(a.cdc_price_usd);
+        return `<tr>
+          <td><strong>${lbl}</strong></td>
+          <td class="num mono">${fmt(Number(a.msrp_usd))} → ${fmt(Number(b.msrp_usd))} (${dMsrp >= 0 ? "+" : ""}${dMsrp})</td>
+          <td class="num mono">${fmt(Number(a.cdc_price_usd))} → ${fmt(Number(b.cdc_price_usd))} (${dCdc >= 0 ? "+" : ""}${dCdc})</td>
+          <td class="mono">${a.best_apr_pct || "—"}% → ${b.best_apr_pct || "—"}%</td>
+        </tr>`;
+      }).join("");
+      box.innerHTML = `<p style="margin:0 0 10px">${t("trend_multi_msg").replace("{n}", dates.length).replace("{first}", first).replace("{last}", last)}</p>
+        <div class="table-wrap"><table><thead><tr><th>${t("col_trim")}</th><th class="num">MSRP</th><th class="num">CarsDirect</th><th>APR</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      document.getElementById("lbl-disc").textContent = state.disc.toFixed(1) + "%";
+      document.getElementById("lbl-trade").textContent = fmt(state.trade);
+      document.getElementById("lbl-tax").textContent = state.tax.toFixed(3) + "%";
+      document.getElementById("lbl-fin").textContent = state.includeApr ? (state.lang === "zh" ? "对比 6.5%" : "vs 6.5%") : (state.lang === "zh" ? "仅全款" : "Cash only");
+
+      if (!state.snapshot) return;
+      document.getElementById("badge-updated").textContent = `${t("updated_prefix")}: ${state.snapshot.date}`;
+      document.getElementById("badge-trigger").textContent = state.lang === "zh"
+        ? `自动监听 · ${Object.keys(state.snapshot.feed_statuses || {}).length} 路实时源`
+        : `Auto-Sync · ${Object.keys(state.snapshot.feed_statuses || {}).length} Live Feeds`;
+      document.getElementById("kpi-buy").textContent = `${(state.snapshot.alerts || []).length} ${t("trims_word")}`;
+
+      const models = filteredModels();
+      renderChart(models);
+      renderCards(models);
+      renderTable(models);
+      renderDealers();
+      renderTradeIn();
+      renderListeners();
+      renderTrends();
+    }
+
+    window.jumpDealer = function(brand) {
+      state.dealerBrand = brand;
+      document.querySelectorAll(".dlr-btn").forEach(b => b.classList.toggle("active", b.dataset.brand === brand));
+      renderDealers();
+    };
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",");
+      return lines.slice(1).map(ln => {
+        const vals = [];
+        let cur = "", inQ = false;
+        for (let i = 0; i < ln.length; i++) {
+          const ch = ln[i];
+          if (ch === '"') inQ = !inQ;
+          else if (ch === "," && !inQ) { vals.push(cur); cur = ""; }
+          else cur += ch;
+        }
+        vals.push(cur);
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = vals[idx] || "");
+        return obj;
+      });
+    }
+
+    // Event bindings
+    document.getElementById("lang-en").addEventListener("click", () => { state.lang = "en"; renderAll(); });
+    document.getElementById("lang-zh").addEventListener("click", () => { state.lang = "zh"; renderAll(); });
+    document.getElementById("btn-theme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); });
+    document.getElementById("inp-disc").addEventListener("input", e => { state.disc = parseFloat(e.target.value); renderAll(); });
+    document.getElementById("inp-trade").addEventListener("input", e => { state.trade = parseInt(e.target.value, 10); renderAll(); });
+    document.getElementById("inp-tax").addEventListener("input", e => { state.tax = parseFloat(e.target.value); renderAll(); });
+    document.getElementById("sel-sort").addEventListener("change", e => { state.sort = e.target.value; renderAll(); });
+    document.getElementById("btn-fin-yes").addEventListener("click", () => {
+      state.includeApr = true;
+      document.getElementById("btn-fin-yes").classList.add("active");
+      document.getElementById("btn-fin-no").classList.remove("active");
+      renderAll();
+    });
+    document.getElementById("btn-fin-no").addEventListener("click", () => {
+      state.includeApr = false;
+      document.getElementById("btn-fin-no").classList.add("active");
+      document.getElementById("btn-fin-yes").classList.remove("active");
+      renderAll();
+    });
+    document.querySelectorAll(".flt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+    });
+    document.querySelectorAll(".dlr-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.dealerBrand = btn.dataset.brand;
+        document.querySelectorAll(".dlr-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderDealers();
+      });
+    });
+
+    async function boot() {
+      applyTheme();
+      applyStaticI18n();
+      try {
+        const [snapRes, csvRes] = await Promise.all([
+          fetch("./data/latest_snapshot.json", { cache: "no-store" }),
+          fetch("./data/observations.csv", { cache: "no-store" })
+        ]);
+        if (!snapRes.ok) throw new Error("Failed to load snapshot JSON");
+        state.snapshot = await snapRes.json();
+        if (csvRes.ok) state.historyRows = parseCsv(await csvRes.text());
+        renderAll();
+      } catch (err) {
+        document.getElementById("badge-updated").textContent = "Data load error";
+        document.getElementById("cards-grid").innerHTML = `<div class="card">Unable to fetch ./data/latest_snapshot.json (${err.message}). If opening locally, serve via HTTP or open the GitHub Pages URL.</div>`;
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>
