@@ -1,7 +1,7 @@
 {
-  "generated_at_pt": "2026-12-11T17:28:46-0800",
-  "date": "2026-12-11",
-  "trigger": "manual",
+  "generated_at_pt": "2026-12-12T22:09:30-0800",
+  "date": "2026-12-12",
+  "trigger": "scheduled",
   "buyer_profile": {
     "region": "San Francisco Bay Area, CA",
     "reference_zip": "94087",
@@ -413,8 +413,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-rx-350h-2027",
           "tier": 1,
           "make": "Lexus",
@@ -442,8 +442,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-rx-350h-2027",
           "tier": 1,
           "make": "Lexus",
@@ -471,8 +471,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-rx-350h-2027",
           "tier": 1,
           "make": "Lexus",
@@ -533,8 +533,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-rx-2026-clearance",
           "tier": 1,
           "make": "Lexus",
@@ -562,8 +562,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-rx-2026-clearance",
           "tier": 1,
           "make": "Lexus",
@@ -591,8 +591,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-rx-2026-clearance",
           "tier": 1,
           "make": "Lexus",
@@ -680,8 +680,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "subaru-outback-2027",
           "tier": 1,
           "make": "Subaru",
@@ -709,8 +709,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "subaru-outback-2027",
           "tier": 1,
           "make": "Subaru",
@@ -785,8 +785,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "subaru-outback-2026-clearance",
           "tier": 1,
           "make": "Subaru",
@@ -814,8 +814,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "subaru-outback-2026-clearance",
           "tier": 1,
           "make": "Subaru",
@@ -903,8 +903,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-nx-350h-2026",
           "tier": 1,
           "make": "Lexus",
@@ -932,8 +932,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "lexus-nx-350h-2026",
           "tier": 1,
           "make": "Lexus",
@@ -1008,8 +1008,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "honda-crv-hybrid-2027",
           "tier": 1,
           "make": "Honda",
@@ -1037,8 +1037,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "honda-crv-hybrid-2027",
           "tier": 1,
           "make": "Honda",
@@ -1178,8 +1178,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "toyota-rav4-hybrid-2026",
           "tier": 2,
           "make": "Toyota",
@@ -1207,8 +1207,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "toyota-rav4-hybrid-2026",
           "tier": 2,
           "make": "Toyota",
@@ -1296,8 +1296,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "toyota-grand-highlander-hybrid-2027",
           "tier": 2,
           "make": "Toyota",
@@ -1325,8 +1325,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "toyota-grand-highlander-hybrid-2027",
           "tier": 2,
           "make": "Toyota",
@@ -1387,8 +1387,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "mazda-cx50-hybrid-2026",
           "tier": 2,
           "make": "Mazda",
@@ -1416,8 +1416,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "mazda-cx50-hybrid-2026",
           "tier": 2,
           "make": "Mazda",
@@ -1531,8 +1531,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "hyundai-palisade-hybrid-2027",
           "tier": 2,
           "make": "Hyundai",
@@ -1560,8 +1560,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-11",
-          "timestamp_pt": "2026-12-11T17:28:46-0800",
+          "date": "2026-12-12",
+          "timestamp_pt": "2026-12-12T22:09:30-0800",
           "model_id": "hyundai-palisade-hybrid-2027",
           "tier": 2,
           "make": "Hyundai",
