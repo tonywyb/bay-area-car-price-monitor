@@ -1,6 +1,6 @@
 {
-  "generated_at_pt": "2026-12-17T12:09:33-0800",
-  "date": "2026-12-17",
+  "generated_at_pt": "2026-12-18T12:15:01-0800",
+  "date": "2026-12-18",
   "trigger": "scheduled",
   "buyer_profile": {
     "region": "San Francisco Bay Area, CA",
@@ -307,9 +307,9 @@
     "lexus_bay_area": "ok (6 offers)",
     "toyota_bay_area": "ok (7 offers)",
     "honda_bay_area": "ok (21 offers)",
-    "subaru_bay_area": "ok (0 offers)",
+    "subaru_bay_area": "ok (10 offers)",
     "mazda_bay_area": "ok (14 offers)",
-    "hyundai_ca": "ok (46 offers)",
+    "hyundai_ca": "ok (48 offers)",
     "nhtsa_api": "ok (6 models rated)",
     "iihs_2026": "ok (19 shortlisted brand awards verified)"
   },
@@ -373,11 +373,13 @@
     "2026-27 Subaru Outback 4-door SUV"
   ],
   "changes_since_prior": [
-    "**2026 Outback Touring AWD**: MSRP +0 (now $46,845), CarsDirect +0 (now $46,845), APR 0.0 -> none",
-    "**2026 Outback Touring XT AWD**: MSRP +0 (now $49,445), CarsDirect +0 (now $49,445), APR 0.0 -> none"
+    "**2026 Outback Touring AWD**: MSRP +0 (now $46,845), CarsDirect +0 (now $46,845), APR none -> 0.0",
+    "**2026 Outback Touring XT AWD**: MSRP +0 (now $49,445), CarsDirect +0 (now $49,445), APR none -> 0.0"
   ],
   "alerts": [
     "2026 RX 350 Gas Premium AWD (2.99% APR eligible): MSRP $57,655 | Inv $51,424 | LOW APR (2.99%/48m) (~$3,509 / 6.1% effective value)",
+    "2026 Outback Touring AWD: MSRP $46,845 | Inv $42,294 | 0%-CLASS APR (0.00%/48m) (exp 2027-01-04) (~$5,184 / 11.1% effective value)",
+    "2026 Outback Touring XT AWD: MSRP $49,445 | Inv $44,630 | 0%-CLASS APR (0.00%/48m) (exp 2027-01-04) (~$5,471 / 11.1% effective value)",
     "2027 CR-V Sport-L Hybrid AWD: MSRP $42,175 | Inv $38,512 | LOW APR (3.99%/36m) + $750 CONQUEST (Toyota owners qualify) (exp 2027-01-04) (~$2,122 / 5.0% effective value)",
     "2026 CX-50 Hybrid Preferred AWD: MSRP $36,245 | Inv $33,881 | 0%-CLASS APR (0.00%/36m) OR $1,000 CASH (~$2,997 / 8.3% effective value)",
     "2026 CX-50 Hybrid Premium Plus AWD: MSRP $41,945 | Inv $39,439 | 0%-CLASS APR (0.00%/36m) OR $1,500 CASH (~$3,468 / 8.3% effective value)"
@@ -414,8 +416,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-rx-350h-2027",
           "tier": 1,
           "make": "Lexus",
@@ -443,8 +445,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-rx-350h-2027",
           "tier": 1,
           "make": "Lexus",
@@ -472,8 +474,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-rx-350h-2027",
           "tier": 1,
           "make": "Lexus",
@@ -534,8 +536,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-rx-2026-clearance",
           "tier": 1,
           "make": "Lexus",
@@ -563,8 +565,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-rx-2026-clearance",
           "tier": 1,
           "make": "Lexus",
@@ -592,8 +594,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-rx-2026-clearance",
           "tier": 1,
           "make": "Lexus",
@@ -681,8 +683,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "subaru-outback-2027",
           "tier": 1,
           "make": "Subaru",
@@ -710,8 +712,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "subaru-outback-2027",
           "tier": 1,
           "make": "Subaru",
@@ -739,7 +741,21 @@
           "delta_cdc": 0
         }
       ],
-      "matched_offers": []
+      "matched_offers": [
+        {
+          "type": "lease",
+          "title": "$365/month lease",
+          "details": "Now through January 4, 2027 lease a new 2027 Outback for $365/month on a 36-month lease (Base trim, code VDB-01). $3,864 due at lease signing plus tax & license. $0 security deposit.",
+          "apr": null,
+          "term": null,
+          "cash": null,
+          "lease_mo": 365,
+          "lease_das": 3864,
+          "exp": "January 4, 2027",
+          "dealer": "Putnam Subaru (Burlingame, CA)",
+          "url": "https://www.putnamsubaruofburlingame.com/global-incentives/index.htm"
+        }
+      ]
     },
     {
       "id": "subaru-outback-2026-clearance",
@@ -772,8 +788,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "subaru-outback-2026-clearance",
           "tier": 1,
           "make": "Subaru",
@@ -787,22 +803,22 @@
           "cdc_price_usd": 46845,
           "cash_incentive_usd": 0,
           "dealer_spread_usd": 4551,
-          "best_apr_pct": "",
-          "best_apr_term_mo": "",
-          "apr_equiv_savings_usd": 0,
+          "best_apr_pct": 0.0,
+          "best_apr_term_mo": 48,
+          "apr_equiv_savings_usd": 5184,
           "est_otd_bay_area_usd": 51870,
-          "signal": "BASELINE / WATCH",
+          "signal": "STRONG BUY SIGNAL",
           "source_url": "https://www.carsdirect.com/subaru/outback/2026",
-          "notes": "No factory cash/promo APR detected",
+          "notes": "0%-CLASS APR (0.00%/48m) (exp 2027-01-04)",
           "conquest_cash_usd": 0,
-          "eff_savings_usd": 0,
-          "eff_savings_pct": 0.0,
+          "eff_savings_usd": 5184,
+          "eff_savings_pct": 11.1,
           "delta_msrp": 0,
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "subaru-outback-2026-clearance",
           "tier": 1,
           "make": "Subaru",
@@ -816,21 +832,48 @@
           "cdc_price_usd": 49445,
           "cash_incentive_usd": 0,
           "dealer_spread_usd": 4815,
-          "best_apr_pct": "",
-          "best_apr_term_mo": "",
-          "apr_equiv_savings_usd": 0,
+          "best_apr_pct": 0.0,
+          "best_apr_term_mo": 48,
+          "apr_equiv_savings_usd": 5471,
           "est_otd_bay_area_usd": 54707,
-          "signal": "BASELINE / WATCH",
+          "signal": "STRONG BUY SIGNAL",
           "source_url": "https://www.carsdirect.com/subaru/outback/2026",
-          "notes": "No factory cash/promo APR detected",
+          "notes": "0%-CLASS APR (0.00%/48m) (exp 2027-01-04)",
           "conquest_cash_usd": 0,
-          "eff_savings_usd": 0,
-          "eff_savings_pct": 0.0,
+          "eff_savings_usd": 5471,
+          "eff_savings_pct": 11.1,
           "delta_msrp": 0,
           "delta_cdc": 0
         }
       ],
-      "matched_offers": []
+      "matched_offers": [
+        {
+          "type": "apr",
+          "title": "0% APR Financing for 48 Months",
+          "details": "Now through January 4, 2027 get 0% APR Financing for 48 months on a new 2026 Outback. Monthly payment of $20.83 per $1,000 borrowed.",
+          "apr": 0.0,
+          "term": 48,
+          "cash": null,
+          "lease_mo": null,
+          "lease_das": null,
+          "exp": "2027-01-04",
+          "dealer": "Putnam Subaru (Burlingame, CA)",
+          "url": "https://www.putnamsubaruofburlingame.com/global-incentives/index.htm"
+        },
+        {
+          "type": "lease",
+          "title": "$285/month lease",
+          "details": "Now through January 4, 2027 lease a new 2026 Outback for $285/month on a 36-month lease (Premium trim, code TDD-11). $4,284 due at lease signing plus tax & license. $0 security deposit.",
+          "apr": null,
+          "term": null,
+          "cash": null,
+          "lease_mo": 285,
+          "lease_das": 4284,
+          "exp": "January 4, 2027",
+          "dealer": "Putnam Subaru (Burlingame, CA)",
+          "url": "https://www.putnamsubaruofburlingame.com/global-incentives/index.htm"
+        }
+      ]
     },
     {
       "id": "lexus-nx-350h-2026",
@@ -863,8 +906,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-nx-350h-2026",
           "tier": 1,
           "make": "Lexus",
@@ -892,8 +935,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "lexus-nx-350h-2026",
           "tier": 1,
           "make": "Lexus",
@@ -968,8 +1011,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "honda-crv-hybrid-2027",
           "tier": 1,
           "make": "Honda",
@@ -997,8 +1040,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "honda-crv-hybrid-2027",
           "tier": 1,
           "make": "Honda",
@@ -1138,8 +1181,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "toyota-rav4-hybrid-2026",
           "tier": 2,
           "make": "Toyota",
@@ -1167,8 +1210,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "toyota-rav4-hybrid-2026",
           "tier": 2,
           "make": "Toyota",
@@ -1256,8 +1299,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "toyota-grand-highlander-hybrid-2027",
           "tier": 2,
           "make": "Toyota",
@@ -1285,8 +1328,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "toyota-grand-highlander-hybrid-2027",
           "tier": 2,
           "make": "Toyota",
@@ -1347,8 +1390,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "mazda-cx50-hybrid-2026",
           "tier": 2,
           "make": "Mazda",
@@ -1376,8 +1419,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "mazda-cx50-hybrid-2026",
           "tier": 2,
           "make": "Mazda",
@@ -1478,8 +1521,8 @@
       },
       "trims": [
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "hyundai-palisade-hybrid-2027",
           "tier": 2,
           "make": "Hyundai",
@@ -1507,8 +1550,8 @@
           "delta_cdc": 0
         },
         {
-          "date": "2026-12-17",
-          "timestamp_pt": "2026-12-17T12:09:33-0800",
+          "date": "2026-12-18",
+          "timestamp_pt": "2026-12-18T12:15:01-0800",
           "model_id": "hyundai-palisade-hybrid-2027",
           "tier": 2,
           "make": "Hyundai",
