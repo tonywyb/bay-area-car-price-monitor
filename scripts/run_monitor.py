@@ -488,24 +488,34 @@ def build_markdown_report(snap: dict, has_prior: bool) -> str:
 
     lines += [
         "",
-        "## 5. Trade-In Monitor — 2020 Toyota Corolla LE (Bay Area, CA)",
+        f"## 5. Trade-In Monitor — {ti['vehicle']} (Bay Area, CA)",
         "",
         f"> **California Sales Tax Rule**: {bp['ca_trade_in_tax_note']}",
         "",
-        f"- **Edmunds San Jose Published Baseline Trade-In**: `${ti['edmunds_san_jose_baseline_trade_in_usd']:,}` ([source]({ti['edmunds_san_jose_url']}))",
+    ]
+    vh = ti.get("vehicle_history") or {}
+    if vh:
+        lines += [
+            f"- **Your Car ({vh.get('source', 'vehicle history')})**: {vh.get('summary_en', '')}",
+            f"  - Odometer {vh.get('odometer_mi', 0):,} mi as of {vh.get('odometer_as_of', '')} · Title: {vh.get('title', '')} · Damage: {vh.get('accident_damage', '')} · Warranty: {vh.get('factory_warranty', '')}",
+        ]
+    for rb in ti.get("reference_baselines", []):
+        rng = f"${rb['low_usd']:,}" if rb["low_usd"] == rb["high_usd"] else f"${rb['low_usd']:,} – ${rb['high_usd']:,}"
+        lines.append(f"- **{rb['label']}**: `{rng}` ([source]({rb['url']}), {rb['as_of']})")
+    lines += [
         "",
-        "| Mileage Scenario (Good, Clean Title) | Est. Dealer/Instant Trade-In | Est. Private Party | Market Basis |",
+        "| Scenario | Est. Dealer/Instant Trade-In | Est. Private Party | Market Basis |",
         "| :--- | :--- | :--- | :--- |",
     ]
     for sc in ti["scenarios"]:
         lines.append(
-            f"| {sc['mileage']:,} mi | ${sc['est_trade_in_low']:,} – ${sc['est_trade_in_high']:,} | ${sc['est_private_party_low']:,} – ${sc['est_private_party_high']:,} | {sc['basis']} |"
+            f"| {sc.get('label_en') or str(sc['mileage']) + ' mi'} | ${sc['est_trade_in_low']:,} – ${sc['est_trade_in_high']:,} | ${sc['est_private_party_low']:,} – ${sc['est_private_party_high']:,} | {sc['basis']} |"
         )
 
     lines += [
         "",
         "### Fair Trade-In Playbook (Bay Area)",
-        "1. Pull free written instant offers from **CarMax** (San Jose, Fremont, Pleasanton, Colma), **Carvana**, and **KBB Instant Cash Offer** the same week you shop.",
+        "1. Pull free written instant offers from **CarMax** (San Jose, Fremont, Pleasanton, Colma), **Carvana**, **KBB Instant Cash Offer**, and **Toyota Sunnyvale** (sold & serviced this car) the same week you shop.",
         "2. Negotiate the new car's **Out-The-Door (OTD) price completely separately** first — never blend monthly payment with trade-in.",
         "3. Because **California gives $0 sales-tax credit on trade-ins**, only trade into the dealer if they match or beat your highest CarMax/Carvana cash offer (otherwise sell separately with zero tax penalty).",
         "4. If buying a **2027 Honda CR-V Hybrid**, ask specifically for the **$750 Honda Conquest Offer** (Toyota owners qualify!).",

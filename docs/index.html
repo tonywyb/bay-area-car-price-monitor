@@ -143,7 +143,7 @@
           <span class="pill" id="badge-trigger">Daily Auto-Sync</span>
         </div>
         <h1 data-i18n="title">Bay Area New-Car Price &amp; Incentive Trend Monitor</h1>
-        <p class="subtitle" data-i18n="subtitle">Live CarsDirect MSRP/Invoice + 6 Bay Area OEM Incentive Feeds + NHTSA/IIHS Safety · Budget &le; $100,000 · Trade-In: 2020 Toyota Corolla LE</p>
+        <p class="subtitle" data-i18n="subtitle">Live CarsDirect MSRP/Invoice + 6 Bay Area OEM Incentive Feeds + NHTSA/IIHS Safety · Budget &le; $100,000 · Trade-In: 2022 Toyota Corolla LE</p>
       </div>
       <div class="header-actions">
         <div class="btn-group" role="group" aria-label="Language toggle">
@@ -162,7 +162,7 @@
       <a href="#sec-table" data-i18n="nav_table">All 22 Trims</a>
       <a href="#sec-trends" data-i18n="nav_trends">Price Trend History</a>
       <a href="#sec-dealers" data-i18n="nav_dealers">Bay Area Dealers &amp; Contacts</a>
-      <a href="#sec-trade" data-i18n="nav_trade">2020 Corolla LE Trade-In</a>
+      <a href="#sec-trade" data-i18n="nav_trade">2022 Corolla LE Trade-In</a>
       <a href="#sec-listeners" data-i18n="nav_listeners">Data Listeners &amp; Status</a>
     </nav>
 
@@ -184,8 +184,8 @@
         <div class="kpi-sub" data-i18n="kpi_cut_sub">2027 Outback Touring MSRP dropped vs 2026</div>
       </div>
       <div class="card">
-        <div class="kpi-label" data-i18n="kpi_trade_label">2020 Corolla LE Est. Trade-In</div>
-        <div class="kpi-val">$9.6k–$13.5k</div>
+        <div class="kpi-label" data-i18n="kpi_trade_label">2022 Corolla LE Est. Trade-In</div>
+        <div class="kpi-val">$14k–$16.5k</div>
         <div class="kpi-sub" data-i18n="kpi_trade_sub">CA tax credit = $0 · sell to highest offer</div>
       </div>
     </section>
@@ -194,7 +194,7 @@
     <section id="sec-sim" class="card">
       <div class="toolbar">
         <div>
-          <h2 data-i18n="sim_title">Bay Area Out-The-Door (OTD) &amp; 2020 Corolla LE Net-Cash Simulator</h2>
+          <h2 data-i18n="sim_title">Bay Area Out-The-Door (OTD) &amp; 2022 Corolla LE Net-Cash Simulator</h2>
           <p class="subtitle" data-i18n="sim_sub">Adjust your negotiated discount off MSRP, Corolla proceeds, and county tax rate to recalculate every trim live.</p>
         </div>
         <div class="banner" data-i18n="ca_tax_rule">CA Rule (CDTFA Reg. 1654): $0 trade-in sales tax credit</div>
@@ -212,11 +212,11 @@
 
         <label class="sim-field">
           <div class="sim-row">
-            <span style="color:var(--muted)" data-i18n="sim_trade">2020 Corolla LE Proceeds</span>
-            <strong class="mono" id="lbl-trade">$11,000</strong>
+            <span style="color:var(--muted)" data-i18n="sim_trade">2022 Corolla LE Proceeds</span>
+            <strong class="mono" id="lbl-trade">$15,000</strong>
           </div>
-          <input id="inp-trade" type="range" min="0" max="17000" step="500" value="11000" />
-          <div class="sim-row" style="color:var(--muted)"><span>$0</span><span>$11k (60k mi)</span><span>$16k</span></div>
+          <input id="inp-trade" type="range" min="0" max="22000" step="500" value="15000" />
+          <div class="sim-row" style="color:var(--muted)"><span>$0</span><span>$15k (expected)</span><span>$22k</span></div>
         </label>
 
         <label class="sim-field">
@@ -340,11 +340,12 @@
     <section id="sec-trade" class="card">
       <div class="toolbar">
         <div>
-          <h2 data-i18n="trade_title">2020 Toyota Corolla LE — Bay Area Trade-In Valuation &amp; Contacts</h2>
-          <p class="subtitle" data-i18n="trade_sub">Edmunds San Jose published baseline: $9,632 · Always separate trade-in from new-car OTD negotiation.</p>
+          <h2 data-i18n="trade_title">2022 Toyota Corolla LE — Bay Area Trade-In Valuation &amp; Contacts</h2>
+          <p class="subtitle" data-i18n="trade_sub">CARFAX 12/22/2026: 1 owner · 22,579 mi · clean title · 9 dealer services · 1 minor-damage report · Always separate trade-in from new-car OTD negotiation.</p>
         </div>
-        <a class="btn" href="https://www.edmunds.com/used-2020-toyota-corolla-san-jose-ca/" target="_blank" rel="noopener" data-i18n="btn_edmunds">Edmunds San Jose Ref ↗</a>
+        <a class="btn" href="https://www.kbb.com/toyota/corolla/2022/le-sedan-4d/" target="_blank" rel="noopener" data-i18n="btn_edmunds">KBB 2022 Corolla LE ↗</a>
       </div>
+      <div id="trade-history" class="dealer-grid" style="margin-bottom:12px"></div>
       <div id="trade-scenarios" class="trade-grid"></div>
       <h3 style="margin-top:16px" data-i18n="trade_channels_title">Bay Area Instant Cash Offer Channels</h3>
       <div id="trade-channels" class="dealer-grid"></div>
@@ -378,14 +379,14 @@
         badge_region: "San Francisco Bay Area, CA",
         badge_verified: "Wireless CarPlay + Front/Rear Sensors Verified",
         title: "Bay Area New-Car Price & Incentive Trend Monitor",
-        subtitle: "Live CarsDirect MSRP/Invoice + 6 Bay Area OEM Incentive Feeds + NHTSA/IIHS Safety · Budget ≤ $100,000 · Trade-In: 2020 Toyota Corolla LE",
+        subtitle: "Live CarsDirect MSRP/Invoice + 6 Bay Area OEM Incentive Feeds + NHTSA/IIHS Safety · Budget ≤ $100,000 · Trade-In: 2022 Toyota Corolla LE",
         btn_actions: "⚡ Run Update",
         nav_sim: "OTD & Trade-In Simulator",
         nav_models: "8 Shortlisted Models",
         nav_table: "All 22 Trims",
         nav_trends: "Price Trend History",
         nav_dealers: "Bay Area Dealers & Contacts",
-        nav_trade: "2020 Corolla LE Trade-In",
+        nav_trade: "2022 Corolla LE Trade-In",
         nav_listeners: "Data Listeners & Status",
         kpi_buy_label: "Strong Buy Signals",
         kpi_buy_sub: "Outback 0%, CX-50 0%, RX 350 2.99%, CR-V $750",
@@ -393,14 +394,14 @@
         kpi_apr_sub: "2026 Subaru Outback (~$5.5k int. sav, exp Jan 4)",
         kpi_cut_label: "2027 MSRP Cut Detected",
         kpi_cut_sub: "2027 Outback Touring MSRP dropped vs 2026",
-        kpi_trade_label: "2020 Corolla LE Est. Trade-In",
+        kpi_trade_label: "2022 Corolla LE Est. Trade-In",
         kpi_trade_sub: "CA tax credit = $0 · sell to highest offer",
-        sim_title: "Bay Area Out-The-Door (OTD) & 2020 Corolla LE Net-Cash Simulator",
+        sim_title: "Bay Area Out-The-Door (OTD) & 2022 Corolla LE Net-Cash Simulator",
         sim_sub: "Adjust your negotiated discount off MSRP, Corolla proceeds, and county tax rate to recalculate every trim live.",
         ca_tax_rule: "CA Rule (CDTFA Reg. 1654): $0 trade-in sales tax credit",
         sim_disc: "Negotiated Discount Off MSRP",
         sim_inv_hint: "~Invoice (7–9%)",
-        sim_trade: "2020 Corolla LE Proceeds",
+        sim_trade: "2022 Corolla LE Proceeds",
         sim_tax: "Bay Area Sales Tax",
         sim_fin: "Promo APR Interest Savings",
         sim_fin_yes: "Include APR Value",
@@ -434,9 +435,9 @@
         dealers_title: "Bay Area Dealership Contacts (Ready to Call / Visit)",
         dealers_sub: "Verified South Bay, Peninsula & East Bay dealerships for test drives, OTD quotes, and live incentive verification.",
         dlr_all: "All Brands",
-        trade_title: "2020 Toyota Corolla LE — Bay Area Trade-In Valuation & Contacts",
-        trade_sub: "Edmunds San Jose published baseline: $9,632 · Always separate trade-in from new-car OTD negotiation.",
-        btn_edmunds: "Edmunds San Jose Ref ↗",
+        trade_title: "2022 Toyota Corolla LE — Bay Area Trade-In Valuation & Contacts",
+        trade_sub: "CARFAX 12/22/2026: 1 owner · 22,579 mi · clean title · 9 dealer services · 1 minor-damage report · Always separate trade-in from new-car OTD negotiation.",
+        btn_edmunds: "KBB 2022 Corolla LE ↗",
         trade_channels_title: "Bay Area Instant Cash Offer Channels",
         listen_title: "Automated Data Listeners & Live Feed Health",
         listen_sub: "GitHub Actions runs daily at 08:00 AM PT (16:00 UTC) and auto-publishes fresh data to this page.",
@@ -485,14 +486,14 @@
         badge_region: "加州旧金山湾区 (Bay Area)",
         badge_verified: "全部验证支持：无线 CarPlay + 前后泊车雷达",
         title: "湾区新车价格与优惠趋势监控面板",
-        subtitle: "实时抓取 CarsDirect 指导价/进价 + 湾区6大品牌官方促销 + NHTSA/IIHS 安全评级 · 预算 ≤ $100,000 · 置换：2020 Toyota Corolla LE",
+        subtitle: "实时抓取 CarsDirect 指导价/进价 + 湾区6大品牌官方促销 + NHTSA/IIHS 安全评级 · 预算 ≤ $100,000 · 置换：2022 Toyota Corolla LE",
         btn_actions: "⚡ 手动立即更新",
         nav_sim: "落地价与置换计算器",
         nav_models: "8款精选候选车",
         nav_table: "22款配置明细表",
         nav_trends: "历史价格趋势",
         nav_dealers: "湾区经销商联系方式",
-        nav_trade: "2020卡罗拉置换估价",
+        nav_trade: "2022卡罗拉置换估价",
         nav_listeners: "自动抓取源与状态",
         kpi_buy_label: "强烈买入信号",
         kpi_buy_sub: "Outback 0息、CX-50 0息、RX350 2.99%、CR-V $750补贴",
@@ -500,14 +501,14 @@
         kpi_apr_sub: "2026 Subaru Outback 48期0息（省约$5.5k利息，1月4日止）",
         kpi_cut_label: "2027款官方降价发现",
         kpi_cut_sub: "2027 Outback Touring 指导价较2026直降 $1,805",
-        kpi_trade_label: "2020卡罗拉 LE 置换参考",
+        kpi_trade_label: "2022卡罗拉 LE 置换参考",
         kpi_trade_sub: "加州置换不抵扣消费税（$0抵税）· 价高者得",
-        sim_title: "湾区落地价 (OTD) 与 2020 卡罗拉 LE 净支出实时计算器",
+        sim_title: "湾区落地价 (OTD) 与 2022 卡罗拉 LE 净支出实时计算器",
         sim_sub: "拖动滑块调整砍价幅度、卡罗拉卖车/置换价格与所在郡税率，所有车型净成本实时联动更新。",
         ca_tax_rule: "加州税法提醒 (CDTFA Reg. 1654)：旧车置换不减免新车消费税",
         sim_disc: "预计谈下指导价折扣",
         sim_inv_hint: "约进价 (7–9%)",
-        sim_trade: "2020 卡罗拉 LE 卖出/置换款",
+        sim_trade: "2022 卡罗拉 LE 卖出/置换款",
         sim_tax: "湾区消费税率",
         sim_fin: "计入低息 APR 节省利息",
         sim_fin_yes: "计入低息省息",
@@ -541,9 +542,9 @@
         dealers_title: "湾区经销商联系方式（可直接致电或预约试驾）",
         dealers_sub: "已核验的南湾、半岛及东湾正规授权经销商地址、销售热线与官方实时促销页。",
         dlr_all: "全部品牌",
-        trade_title: "2020 Toyota Corolla LE — 湾区置换估价与卖车渠道",
-        trade_sub: "Edmunds 圣何塞官方参考置换基线：$9,632 · 切记先单独谈妥新车落地价，再比对旧车报价。",
-        btn_edmunds: "Edmunds 圣何塞参考 ↗",
+        trade_title: "2022 Toyota Corolla LE — 湾区置换估价与卖车渠道",
+        trade_sub: "CARFAX 2026/12/22：一手车 · 22,579 英里 · 干净产权 · 9次4S店保养 · 1次轻微损伤 · 切记先单独谈妥新车落地价，再比对旧车报价。",
+        btn_edmunds: "KBB 2022 卡罗拉 LE 参考 ↗",
         trade_channels_title: "湾区实时现金收车渠道（免费拿书面报价）",
         listen_title: "自动化数据监听源与实时健康状态",
         listen_sub: "GitHub Actions 每天太平洋时间 08:00 AM 自动运行抓取并推送更新至本网页。",
@@ -688,7 +689,7 @@
       lang: localStorage.getItem("car_mon_lang") || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"),
       theme: localStorage.getItem("car_mon_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
       disc: 3.0,
-      trade: 11000,
+      trade: 15000,
       tax: 9.125,
       includeApr: true,
       filter: "all",
@@ -964,9 +965,25 @@
     function renderTradeIn() {
       if (!state.snapshot) return;
       const ti = state.snapshot.buyer_profile.trade_in;
+      const vh = ti.vehicle_history || null;
+      const zh = state.lang === "zh";
+      const refs = (ti.reference_baselines || []).map(rb => `
+          <div style="color:var(--muted)">${rb.label}: <strong class="mono">${rb.low_usd === rb.high_usd ? fmt(rb.low_usd) : fmt(rb.low_usd) + " – " + fmt(rb.high_usd)}</strong> · <a href="${rb.url}" target="_blank" rel="noopener">${zh ? "来源" : "source"} ↗</a> (${rb.as_of})</div>`).join("");
+      document.getElementById("trade-history").innerHTML = vh ? `
+        <div class="dealer-card">
+          <h3>${zh ? "你的车（CARFAX 车史）" : "Your Car (CARFAX history)"} — ${ti.vehicle}</h3>
+          <div><strong>${zh ? vh.summary_zh : vh.summary_en}</strong></div>
+          <div style="color:var(--muted)">${zh ? "里程" : "Odometer"}: <span class="mono">${vh.odometer_mi.toLocaleString("en-US")}</span> (${vh.odometer_as_of}) · ${zh ? "年均" : "per yr"} <span class="mono">${vh.miles_per_year.toLocaleString("en-US")}</span> · ${zh ? "原厂质保：已过期" : "Factory warranty: " + vh.factory_warranty}</div>
+          <div style="color:var(--muted)">${zh ? "最近保养 2026/07/27：换机油机滤、轮胎换位、刹车油更换、新电池" : vh.recent_service}</div>
+          <div style="color:var(--muted)">${zh ? "车史数据仅供估价，公开仓库不保存 VIN。" : "VIN intentionally not stored in this public repo."}</div>
+        </div>
+        <div class="dealer-card">
+          <h3>${zh ? "公开估价参考（非湾区默认里程，需按低里程上调）" : "Public valuation references (default mileage — adjust up for low miles)"}</h3>
+          ${refs}
+        </div>` : "";
       document.getElementById("trade-scenarios").innerHTML = ti.scenarios.map(sc => `
         <div class="dealer-card">
-          <h3>${sc.mileage.toLocaleString("en-US")} ${state.lang === "zh" ? "英里 · 良好车况/无事故" : "miles · Good / Clean Title"}</h3>
+          <h3>${(state.lang === "zh" ? sc.label_zh : sc.label_en) || (sc.mileage.toLocaleString("en-US") + (state.lang === "zh" ? " 英里" : " miles"))}</h3>
           <div>${t("est_trade")}: <strong class="mono">${fmt(sc.est_trade_in_low)} – ${fmt(sc.est_trade_in_high)}</strong></div>
           <div>${t("est_private")}: <strong class="mono" style="color:var(--success)">${fmt(sc.est_private_party_low)} – ${fmt(sc.est_private_party_high)}</strong></div>
         </div>

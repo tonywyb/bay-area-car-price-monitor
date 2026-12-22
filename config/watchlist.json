@@ -21,39 +21,97 @@
       "Available around Bay Area, CA"
     ],
     "trade_in": {
-      "vehicle": "2020 Toyota Corolla LE Sedan (1.8L CVT, Gas)",
-      "edmunds_san_jose_baseline_trade_in_usd": 9632,
-      "edmunds_san_jose_url": "https://www.edmunds.com/used-2020-toyota-corolla-san-jose-ca/",
+      "vehicle": "2022 Toyota Corolla LE Sedan (1.8L CVT, Gas, FWD)",
+      "vehicle_history": {
+        "source": "CARFAX Vehicle History Report pulled 2026-12-22 (VIN intentionally not stored in this public repo)",
+        "model_year": 2022,
+        "odometer_mi": 22579,
+        "odometer_as_of": "2026-07-27",
+        "miles_per_year": 4550,
+        "owners": 1,
+        "purchased_new": "2021-07 (Toyota Sunnyvale)",
+        "title": "Clean - no salvage/junk/rebuilt/fire/flood/hail/lemon or odometer brands",
+        "accident_damage": "1 minor-damage report (2025-06-19); no structural damage, no airbag deployment, no total loss",
+        "open_recalls": "None reported",
+        "service_records": 9,
+        "recent_service": "2026-07-27: oil & filter, tire rotation, brake fluid flush, battery replaced",
+        "factory_warranty": "Expired",
+        "carfax_flags": [
+          "1-Owner",
+          "Personal vehicle",
+          "CARFAX Homegrown (Toyota Sunnyvale)",
+          "Great 3-yr reliability forecast (~$290/yr repair cost)"
+        ],
+        "summary_en": "1 owner · 22,579 mi · clean title · 9 dealer services · 1 minor-damage report (6/2025)",
+        "summary_zh": "一手车 · 22,579 英里 · 干净产权 · 9次4S店保养 · 1次轻微损伤记录 (2025年6月)"
+      },
+      "reference_baselines": [
+        {
+          "label": "KBB 2022 Corolla LE Sedan — trade-in range (Fair→Excellent), default mileage, non-Bay-Area ZIP",
+          "low_usd": 11390,
+          "high_usd": 13390,
+          "url": "https://www.kbb.com/toyota/corolla/2022/le-sedan-4d/",
+          "as_of": "2026-12-22"
+        },
+        {
+          "label": "KBB 2022 Corolla LE Sedan — private-party range (Fair→Excellent), default mileage, non-Bay-Area ZIP",
+          "low_usd": 14320,
+          "high_usd": 16720,
+          "url": "https://www.kbb.com/toyota/corolla/2022/le-sedan-4d/",
+          "as_of": "2026-12-22"
+        },
+        {
+          "label": "Avg California dealer asking price, used 2022 Corolla (US avg ~68.7k mi)",
+          "low_usd": 19546,
+          "high_usd": 19546,
+          "url": "https://visor.vin/research/used-car-prices/toyota/corolla/2022",
+          "as_of": "2026-12-21"
+        }
+      ],
       "scenarios": [
         {
-          "mileage": 45000,
-          "condition": "Good (clean title)",
-          "est_trade_in_low": 11500,
-          "est_trade_in_high": 13500,
-          "est_private_party_low": 14500,
-          "est_private_party_high": 16500,
-          "basis": "Derived from Bay Area/CA Dec 2026 retail comps ($15,928 at 52.9k mi to $19,985 CPO at 26k mi on Edmunds/CarGurus) minus typical $2.5k-$4k dealer recon/margin"
+          "mileage": 23000,
+          "label_en": "Now (~23k mi) · minor damage on CARFAX — expected",
+          "label_zh": "当前 (~2.3万英里) · CARFAX 有轻微损伤记录 — 预期",
+          "condition": "Very good, clean title, 1 minor-damage report",
+          "est_trade_in_low": 14000,
+          "est_trade_in_high": 16000,
+          "est_private_party_low": 17000,
+          "est_private_party_high": 18500,
+          "basis": "KBB national ranges (default ~55k mi) + low-mileage adjustment + Bay Area/CA premium (CA avg ask $19.5k at ~69k mi), minus ~$500-1,000 for disclosed minor damage. Estimate — confirm with written offers."
         },
         {
-          "mileage": 60000,
-          "condition": "Good (clean title)",
-          "est_trade_in_low": 10000,
-          "est_trade_in_high": 12000,
-          "est_private_party_low": 13000,
-          "est_private_party_high": 15000,
-          "basis": "Anchored to Edmunds San Jose 2020 Corolla baseline ($9,632) and CA retail listings ($15,928-$17,895 for 53k-75k mi)"
+          "mileage": 23000,
+          "label_en": "Now (~23k mi) · repair documented / buyer discounts damage little — best case",
+          "label_zh": "当前 (~2.3万英里) · 维修单齐全/买家不太扣损伤 — 乐观",
+          "condition": "Excellent, clean title, repair invoice available",
+          "est_trade_in_low": 15000,
+          "est_trade_in_high": 16500,
+          "est_private_party_low": 18000,
+          "est_private_party_high": 19000,
+          "basis": "Same anchors without the damage deduction; Homegrown dealer (Toyota Sunnyvale) or CarMax/Carvana competing offers. Estimate."
         },
         {
-          "mileage": 75000,
-          "condition": "Good (clean title)",
-          "est_trade_in_low": 9000,
-          "est_trade_in_high": 10800,
-          "est_private_party_low": 11800,
-          "est_private_party_high": 13500,
-          "basis": "Anchored to Edmunds San Jose baseline ($9,632) and Fremont/OC 75k-108k mi retail listings ($15,042 at 107.8k mi)"
+          "mileage": 30000,
+          "label_en": "If you wait ~1-1.5 yrs (~30k mi)",
+          "label_zh": "若再开 1–1.5 年 (~3万英里)",
+          "condition": "Very good, clean title",
+          "est_trade_in_low": 12500,
+          "est_trade_in_high": 14500,
+          "est_private_party_low": 15500,
+          "est_private_party_high": 17500,
+          "basis": "Applies KBB's observed ~$1.2-1.8k/yr depreciation for 2022 Corolla LE to the expected scenario. Estimate."
         }
       ],
       "bay_area_instant_offer_channels": [
+        {
+          "name": "Toyota Sunnyvale (selling & servicing dealer)",
+          "address": "898 W El Camino Real, Sunnyvale, CA 94087",
+          "phone": "(408) 245-6640",
+          "url": "https://www.toyotasunnyvale.com/",
+          "note_en": "Sold this Corolla new and did all 9 services (CARFAX Homegrown) — ask for a written appraisal; they know its full history and resell low-mile 1-owner Corollas easily",
+          "note_zh": "这台卡罗拉的原售车及全部9次保养店（CARFAX Homegrown）——索取书面收车报价；对方了解完整车史，低里程一手车好转手"
+        },
         {
           "name": "CarMax San Jose",
           "address": "750 Capitol Expressway Auto Mall, San Jose, CA 95136",
